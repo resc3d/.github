@@ -1,0 +1,39 @@
+# Release-Prüfung für Szenerie-Repos.
+# Gebaut wird lokal (fspackagetool braucht das MSFS-2024-SDK und den Sim); hier wird nur geprüft, dass Texte,
+# Version und Changelog zusammenpassen, bevor ein Tag in den Verkauf geht.
+name: Release-Prüfung
+
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kundentexte DE und EN vorhanden
+        run: |
+          fehlt=0
+          for f in docs/README_DE.md docs/README_EN.md docs/INSTALL_DE.md docs/INSTALL_EN.md CHANGELOG.md; do
+            if [ ! -s "$f" ]; then echo "::error file=$f::fehlt oder leer"; fehlt=1; fi
+          done
+          exit $fehlt
+
+      - name: Manifest-Version passt zum Tag und steht im Changelog
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          manifest=$(find PackageSources paket -name manifest.json -not -path '*/node_modules/*' 2>/dev/null | head -1)
+          if [ -z "$manifest" ]; then echo "::error::keine manifest.json gefunden"; exit 1; fi
+          ver=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8-sig'))['package_version'])" "$manifest")
+          [ "$ver" = "$tag" ] || { echo "::error file=$manifest::package_version $ver passt nicht zum Tag $tag"; exit 1; }
+          grep -q "^## \[$tag\]" CHANGELOG.md || { echo "::error file=CHANGELOG.md::kein Eintrag für $tag"; exit 1; }
+
+      - name: Keine Referenzdaten im Repo
+        run: |
+          if git ls-files | grep -Ei '(^|/)(referenz|daten/roh|begehung)[^/]*/.*\.(jpe?g|png|heic|mp4|mov|pdf)$'; then
+            echo "::error::Referenzfotos/Karten gehören nicht ins Repo"; exit 1
+          fi

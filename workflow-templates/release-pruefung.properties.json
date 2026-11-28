@@ -1,0 +1,6 @@
+{
+  "name": "resc3d Release-Prüfung",
+  "description": "Prüft Kundentexte DE/EN, Manifest-Version gegen Tag und Changelog, keine Referenzdaten im Repo.",
+  "iconName": "octicon checklist",
+  "categories": ["Automation"]
+}

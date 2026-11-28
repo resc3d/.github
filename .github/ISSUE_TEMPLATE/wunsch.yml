@@ -1,0 +1,20 @@
+name: Wunsch / Feature
+description: Neues Objekt, neue Funktion oder neuer Standort – New object, feature or location
+labels: ["typ:feature"]
+body:
+  - type: textarea
+    id: was
+    attributes:
+      label: Was soll es geben? / What should be added?
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Wofür? / Why?
+      description: Welcher Einsatz, welcher Ablauf im Sim wird dadurch besser?
+  - type: textarea
+    id: quellen
+    attributes:
+      label: Quellen / Sources
+      description: Eigene Fotos, AIP, Genehmigung, Geodaten – nur Links oder Hinweise, keine fremden Bilder hochladen

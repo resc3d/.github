@@ -1,0 +1,34 @@
+name: Fehler / Bug
+description: Etwas sieht im Sim falsch aus oder funktioniert nicht – Something looks wrong or doesn't work
+labels: ["typ:bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Paket und Version / Package and version
+      description: Aus dem Scenery-Manager oder der manifest.json
+      placeholder: resc3d-krh-leonberg 1.0.2
+    validations:
+      required: true
+  - type: textarea
+    id: was
+    attributes:
+      label: Was passiert? / What happens?
+      description: Ort (Landeplatz, Hangar, Gebäude), Tageszeit, Wetter
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was wäre richtig? / What did you expect?
+  - type: textarea
+    id: bilder
+    attributes:
+      label: Bilder / Screenshots
+      description: Screenshot im Sim, gern mit Blickrichtung
+  - type: textarea
+    id: umgebung
+    attributes:
+      label: Umgebung / Environment
+      description: Sim-Version, Steam/Store, andere Szenerien am selben Ort, Hubschrauber-Muster
+      placeholder: "MSFS 2024 1.x, Steam, H135 (…), keine weiteren Szenerien"

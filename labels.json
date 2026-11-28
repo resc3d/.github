@@ -1,0 +1,17 @@
+[
+  { "name": "typ:bug",          "color": "D73A4A", "description": "Fehler im Sim, im Paket oder in einem Werkzeug" },
+  { "name": "typ:feature",      "color": "1F6FEB", "description": "Neues Objekt, neue Funktion" },
+  { "name": "typ:doku",         "color": "6E7781", "description": "Handbuch, README, Anleitungen" },
+  { "name": "bereich:modell",   "color": "8250DF", "description": "3D-Modelle, Materialien, LODs" },
+  { "name": "bereich:licht",    "color": "FFB000", "description": "Befeuerung, Fensterlicht, Nacht" },
+  { "name": "bereich:gelaende", "color": "3FB950", "description": "Gelände, Flatten, Luftbild, Bodenflächen" },
+  { "name": "bereich:efb",      "color": "0E8A9A", "description": "EFB-App, L-Variablen, Brücke" },
+  { "name": "bereich:paket",    "color": "5A3E2B", "description": "Paketbau, Manifest, Installation" },
+  { "name": "bereich:shop",     "color": "E8412C", "description": "simMarket, Contrail, Produkttexte, Bilder" },
+  { "name": "bereich:text",     "color": "BFD4F2", "description": "Texte DE/EN, Fachsprache" },
+  { "name": "status:sim-test",  "color": "FBCA04", "description": "Gebaut, wartet auf den Test im Sim" },
+  { "name": "status:blockiert", "color": "B60205", "description": "Wartet auf Daten, Zustimmung oder Entscheidung" },
+  { "name": "status:bereit",    "color": "0E8A16", "description": "Geprüft, bereit für Release" },
+  { "name": "prio:hoch",        "color": "B60205", "description": "Vor dem nächsten Release" },
+  { "name": "sprache:en",       "color": "C5DEF5", "description": "Englischer Text fehlt oder ist zu prüfen" }
+]
